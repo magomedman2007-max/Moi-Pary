@@ -129,6 +129,54 @@ dialog{border-radius:24px 24px 0 0;margin:auto auto 0;width:100%;max-height:92vh
 .hero.long h2{font-size:clamp(22px,2.1vw,27px);max-width:76%}.hero.long .illustration{width:30%;top:47%}
 @media(max-width:760px){.hero.long h2{font-size:clamp(19px,5.6vw,23px)}.cards .hero.long h2{font-size:clamp(18px,5.2vw,22px)}.hero.long .illustration{width:27%;right:0}}
 @media(max-width:350px){.hero.long .illustration{display:none}.hero.long h2{max-width:100%}.days b{font-size:16px}.datebar .tag{font-size:11px}}
+
+/* Выбор подгруппы */
+.switchWrap {display:flex;align-items:center;gap:12px;min-width:0;max-width:76%}
+.switchWrap .group {max-width:100%;min-width:0;flex:1}
+.switchWrap .group small {max-width:100%}
+.subSwitch {display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;border-radius:17px;background:var(--panel);flex:none}
+.subSwitch button,.subChoice,.family,.managedPack,.pairLine .fill>div,.duoSummary>div{display:flex;align-items:center;gap:10px}
+.subSwitch button {padding:0 12px;min-height:44px;min-width:76px;border-radius:13px;font-size:15px;font-weight:600;justify-content:center;color:#bec8d5}
+.subSwitch [aria-pressed=true]{color:var(--white);background:#333e4b;box-shadow:0 1px 5px #0002,inset 0 0 0 1px #ffffff0f}
+.sg0{--tint:#d2dbe5;--shade:#313a45}.sg1{--tint:var(--mint);--shade:#2b3d30}.sg2{--tint:#cbc6ff;--shade:#393553}
+.subDot{width:9px;height:9px;display:inline-block;flex:none;border-radius:50%;background:var(--tint)}
+.subDot.sg0{width:15px;background:radial-gradient(circle at 30% 50%,var(--mint) 4px,transparent 4.6px),radial-gradient(circle at 70% 50%,var(--lilac) 4px,transparent 4.6px)}
+.sgTag{border-radius:7px;display:inline-flex;align-items:center;line-height:1.2;font-size:13px;letter-spacing:0;font-weight:600;background:var(--shade);padding:4px 8px;white-space:nowrap;color:var(--tint);flex:none}
+.paired{align-items:start}
+.paired .times{padding-top:2px}.paired .slotNum{font-size:13px;margin-top:12px}
+.variant>.between{margin-bottom:7px;gap:6px;flex-wrap:wrap}
+.variant + .variant{padding-top:14px;margin-top:14px;border-top:1px dashed #46515e}
+.variant>b{display:block}.variant .meta,.variant .teacher{margin-top:5px}
+.duoSummary>div{align-items:flex-start}
+.duoSummary>div+div{padding-top:11px;margin-top:11px;border-top:1px solid #142c2436}
+.duoSummary h2,.cards .duoSummary h2{font-size:21px;max-width:none;line-height:1.2}
+.duoSummary .room{font-size:15px;margin-top:4px;max-width:none}
+.duoSummary .sgTag,.pairLine .sgTag{min-width:43px;justify-content:center}
+.duoSummary .sg1{background:#204426;color:#edffe0}.duoSummary .sg2{background:#4b417b;color:white}
+.wideMini{width:100%}
+.pairLine .fill>div+div{margin-top:10px}
+.pairLine b{font-size:15px;line-height:1.3;flex:1}.pairLine small{font-size:14px}
+.family svg{color:var(--gray)}
+.family small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sourceGroup{background:#232a33;border-radius:17px;overflow:hidden;padding:0 14px}
+.sourceGroup h3{padding:14px 0 12px;font-size:15px;line-height:1.4;color:#bec9d6;letter-spacing:0}
+.subChoice{min-height:54px;width:100%;text-align:left;border-top:1px solid #ffffff12;font-weight:550;font-size:16px}
+.subChoice.chosen svg{color:var(--mint)}
+.subChoice small{max-width:40%;text-align:right}
+.localPacks{display:grid;gap:10px;padding-bottom:8px;border-bottom:1px solid var(--stroke)}
+.localPacks .link{justify-self:start}
+.managedPack{border-radius:14px;background:#232a33;padding:8px 12px}
+.managedPack small{display:block}.managedPack b{font-size:15px}
+.deletePack{color:#ffa8a3;padding:10px 4px;font-weight:550;font-size:14px;min-height:44px}
+@media (max-width:960px){.subSwitch button{min-width:66px;padding:0 9px;gap:7px}}
+@media (max-width:760px){
+ .switchWrap{max-width:100%;width:100%;display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+ .heading .switchWrap .group small{max-width:100%}
+ .subSwitch{padding:3px;border-radius:15px}.subSwitch button{min-height:42px}
+ .dualHero{gap:14px}.duoSummary h2,.cards .duoSummary h2{font-size:19px}
+ .paired .meta{gap:4px}.pairLine .fill>div{gap:7px}.pairLine time{font-size:14px;min-width:38px}
+}
+@media (max-width:360px){.sgTag{font-size:12px}.daily{padding:12px}.paired{grid-template-columns:47px 3px minmax(0,1fr)}.subChoice{gap:7px;font-size:15px}.subChoice small{font-size:13px}}
 </style>
 <meta name="robots" content="noindex,nofollow">
 <script>
@@ -180,8 +228,46 @@ const MP=(()=>{
    const location=!place||place==='—'?'Кабинет не указан':/^\d+ *[–-]/.test(place)?'Кабинет '+place:place;
    return {title:title||s,teacher,place,location};
  }
+ const normalized=s=>clean(s).toLowerCase().replace(/\s*[-–—]\s*/g,'-');
+ const subNo=g=>Number(/^(\d+)\s*подгр\./i.exec(g.sub)?.[1])||0;
+ // IDs contain the import, worksheet and header. Only combine columns of a single table.
+ const sourceKey=g=>JSON.stringify([normalized(g.name),g.id.slice(0,g.id.lastIndexOf('.')+1),g.src]);
+ function families(groups){
+  const byName=new Map();
+  for(const g of groups){
+   const key=normalized(g.name);
+   if(!byName.has(key))byName.set(key,{name:g.name,all:[],sources:new Map()});
+   const family=byName.get(key),src=sourceKey(g);
+   if(!family.sources.has(src))family.sources.set(src,[]);
+   family.sources.get(src).push(g);
+   family.all.push(g);
+  }
+  return Array.from(byName.values());
+ }
+ function pairFor(g,all){
+  if(g.parts)return g.parts;
+  if(!subNo(g)||g.id==='base')return null;
+  const key=sourceKey(g),siblings=all.filter(x=>sourceKey(x)===key);
+  if(siblings.length!==2)return null;
+  siblings.sort((a,b)=>subNo(a)-subNo(b));
+  return subNo(siblings[0])===1&&subNo(siblings[1])===2?siblings:null;
+ }
+ function together(parts){
+  const [a,b]=parts;
+  const data=a.data.map((w,j)=>w.map((d,k)=>d.map((x,i)=>x||b.data[j][k][i])));
+  return {name:a.name,src:a.src,id:a.id+'.both',sub:'Обе подгруппы',parts,data};
+ }
  function list(g,d,p){
-  return rows(g,d,p).map((x,i)=>x?{...detail(x),raw:x,date:d,i,start:time(d,p.times[i]),end:time(d,p.times[i]+90)}:null).filter(Boolean)
+  const sides=g.parts?.map(part=>rows(part,d,p));
+  return rows(g,d,p).map((x,i)=>{
+   if(!x)return null;
+   const slot={date:d,i,start:time(d,p.times[i]),end:time(d,p.times[i]+90)};
+   const entry=(raw,sg)=>({...slot,...detail(raw),raw,sg});
+   if(!sides)return entry(x,null);
+   const [a,b]=sides.map(r=>r[i]);
+   const variants=clean(a).toLowerCase()===clean(b).toLowerCase()?[entry(a,0)]:[a&&entry(a,1),b&&entry(b,2)].filter(Boolean);
+   return {...variants[0],variants};
+  }).filter(Boolean)
  }
  function now(g,d,p){
   let past=false;
@@ -303,7 +389,7 @@ const MP=(()=>{
   if(!count(g))throw Error('Добавь хотя бы одну пару в '+name);
   return g;
  }
- return {days,full,defaultTimes,clean,two,hh,dow,plus,dayNum,week,rows,count,base,detail,list,now,xlsx,scan,parsePhoto};
+ return {normalized,subNo,sourceKey,families,pairFor,together,days,full,defaultTimes,clean,two,hh,dow,plus,dayNum,week,rows,count,base,detail,list,now,xlsx,scan,parsePhoto};
 })();
 if(typeof module!=='undefined')module.exports=MP;
 </script><script>'use strict';
@@ -324,9 +410,14 @@ clock:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM12 7v5l3 2',
 };
 const icon=(k,s=20)=>'<svg width="'+s+'" height="'+s+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+glyphs[k]+'"/></svg>';
 const illustration='<svg class="illustration" viewBox="0 0 208 172" fill="none" aria-hidden="true"><g transform="rotate(-12 101 92)"><path d="M37 134 100 104 194 136 120 166Z" fill="#366941" opacity=".14"/><path d="M32 113 123 90 181 121Q188 126 181 133L107 158Q102 160 97 157L33 123Q26 119 32 113" fill="#203634"/><path d="M36 97Q23 105 33 120L99 154Q103 156 106 155L179 131V109L113 79Z" fill="#eff3d7" stroke="#203634" stroke-width="3"/><path d="m36 108 65 34 78-24m-144-3 66 34 78-24" stroke="#b8c5a9" stroke-width="1.6"/><path d="M33 95 114 73 183 106Q188 110 181 113L104 139Q99 140 94 137L32 105Q27 99 33 95Z" fill="#263939"/><path d="M32 96Q19 105 31 122L91 153Q83 143 94 135Z" fill="#293d39"/><path d="m124 140 22-7 1 22-12-5-10 11Z" fill="#555ac7"/><path d="m30 84 78-36 79 42q6 4-1 7l-69 29q-6 3-12 0L29 90Z" fill="#41427f"/><path d="m34 65 75-24 76 33v19l-73 30-77-36q-9-6-1-22" fill="#fffdf3" stroke="#343765" stroke-width="2.7"/><path d="m110 117 74-31m-74 25 74-31" stroke="#b5b4cb" stroke-width="1.7"/><path d="m33 61 74-26 80 36q5 3-1 6l-74 30L34 73q-7-2-1-12" fill="#7775df" stroke="#3d3b83" stroke-width="2.7"/><path d="M31 62q-12 10-1 27l80 37q-8-10 2-20Z" fill="#5558ac"/><path d="M49 70q-9 8-2 21M91 91q-9 8-2 21" stroke="#c2c6ff" stroke-width="3"/><path d="M109 90q-36-24-71-25l-4-40q54 5 75 29 24-19 65-19l7 36q-41 0-72 19Z" fill="#f3f5d8" stroke="#394a3d" stroke-width="2"/><path d="M36 59q41 3 73 31 39-22 70-26m-144-11q42 3 74 37 37-29 69-32" stroke="#94a98c" stroke-width="1.8"/><path d="M109 90Q87 58 47 47L41 11q48 10 67 43 23-26 58-30l6 29q-40 7-63 37Z" fill="#fffef0" stroke="#394a3d" stroke-width="2.3"/><path d="m108 53 1 37q25-31 63-37l-6-29q-39 6-58 29" fill="#e5efcc"/><path d="M55 25q20 6 36 22M57 33q18 5 29 17m40 2q13-12 28-15m-26 21q10-9 27-14" stroke="#a5bba0" stroke-width="2.2" stroke-linecap="round"/></g></svg>';
-const KEY='moipary3',initPrefs={id:'base',times:[...MP.defaultTimes],flip:0,cards:['','',''],packs:[]};
+const KEY='moipary3:'+new URL('./',location.href).pathname,initPrefs={id:'base',times:[...MP.defaultTimes],flip:0,cards:['','',''],packs:[]};
 let db=initPrefs,volatile=false;
-try{db=JSON.parse(localStorage.getItem(KEY))||db}catch{volatile=true}
+try{
+ const saved=localStorage.getItem(KEY);
+ const legacy=saved===null?localStorage.getItem('moipary3'):null;
+ db=JSON.parse(saved||legacy)||db;
+ if(legacy){localStorage.setItem(KEY,legacy);localStorage.removeItem('moipary3')}
+}catch{volatile=true}
 function save(change){
  const next={...db,...change};
  try{localStorage.setItem(KEY,JSON.stringify(next));volatile=false}
@@ -335,7 +426,72 @@ function save(change){
 }
 let initial=new Date(),date=initial,lastDay=MP.dayNum(date),lastMinute=0,mode='day',timeout,actPicker,filtered=[],toDelete,checkpoint='Подготовка офлайн-режима…';
 const groups=()=>[MP.base,...db.packs.flatMap(x=>x.groups),...window.catalog];
-const get=id=>groups().find(g=>g.id===(id||db.id))||MP.base;
+function get(id){
+ const all=groups(),v=id||db.id,both=v.endsWith('.both'),key=both?v.slice(0,-5):v;
+ const g=all.find(g=>g.id===key)||MP.base;
+ const pair=both&&MP.pairFor(g,all);
+ return pair?MP.together(pair):g;
+}
+function sgName(i){return i?i+'-я подгруппа':'Обе подгруппы'}
+function sgTag(x,compact=false){
+ return '<span class="sgTag sg'+x.sg+'">'+(compact?(x.sg?x.sg+'-я':'Обе'):sgName(x.sg))+'</span>';
+}
+function subgroupSwitch(g){
+ const pair=MP.pairFor(g,groups());
+ if(!pair&&g!==MP.base)return '';
+ const active=g.parts?0:MP.subNo(g);
+ return '<div class="subSwitch" role="group" aria-label="Подгруппа">'+[1,2,0].map(n=>
+  '<button data-act="subgroup" data-value="'+n+'" aria-pressed="'+(active===n)+'" aria-label="'+sgName(n)+'">'+
+  '<span class="subDot sg'+n+'"></span>'+['Обе','1-я','2-я'][n]+'</button>').join('')+'</div>';
+}
+function changeSubgroup(value){
+ const n=Number(value),g=get(),all=groups(),pair=MP.pairFor(g,all);
+ if(![0,1,2].includes(n))return;
+ if(pair){
+  if(save({id:n?pair[n-1].id:pair[0].id+'.both'})){
+   render();
+   document.querySelector('.subSwitch [aria-pressed="true"]')?.focus({preventScroll:true});
+  }
+ }else if(g===MP.base&&n!==1){
+  const sources=all.filter(x=>MP.normalized(x.name)===MP.normalized(g.name)&&MP.subNo(x)===1&&MP.pairFor(x,all));
+  acts.pairSource=value=>{
+   const selected=sources[+value],parts=selected&&MP.pairFor(selected,all);
+   if(parts&&save({id:n===2?parts[1].id:parts[0].id+'.both'})){closeSheet();render()}
+  };
+  acts.addSecond=()=>editSecond(n);
+  modal('Вторая подгруппа','<p>В «Моём расписании» есть только 1-я подгруппа. Выбери файл с обеими подгруппами или добавь вторую.</p>'+
+    '<div>'+sources.map((x,i)=>button('<b>'+esc(x.name)+' · '+sgName(n)+'</b><small>'+esc(x.src)+'</small>','pairSource','pick',i)).join('')+'</div>'+
+    button('Добавить 2-ю вручную','addSecond','btn')+
+    '<a class="link" href="#import">Импорт из Excel или фото</a>');
+ }
+}
+function editSecond(n){
+ const example=week=>week.flatMap((rows,d)=>rows.map((s,i)=>s?MP.days[d]+' '+(i+1)+' '+s:'').filter(Boolean)).join('\n');
+ modal('3 ПИ-25 · 2-я подгруппа','<p>Ниже пары первой подгруппы. Исправь отличия в обеих неделях и удали лишние строки. Исходное расписание сохранится.</p>'+
+ MP.base.data.map((w,i)=>'<label>Неделя '+(i+1)+'<textarea id="second'+i+'" rows="8" spellcheck="false">'+esc(example(w))+'</textarea></label>').join('')+
+ button('Сохранить обе подгруппы','saveSecond','btn primary'));
+ acts.saveSecond=()=>{
+  const id=uid(),label='3 ПИ-25 · Личное',first={...MP.base,id:id+'.0',src:label};
+  const second={...first,id:id+'.1',sub:'2 подгр.',data:[]};
+  try{
+   for(let i=0;i<2;i++){
+    const text=$('#second'+i).value.trim();
+    second.data.push(text?MP.parsePhoto(first.name,text,0,second.id).data[i]:Array.from({length:7},()=>Array(8).fill('')));
+   }
+   if(!MP.count(second))throw Error('Добавь хотя бы одну пару второй подгруппы.');
+   const pack={id,label,kind:'manual',groups:[first,second]};
+   if(save({packs:[pack,...db.packs],id:n===2?second.id:first.id+'.both'})){closeSheet();render()}
+  }catch(e){notify(e.message)}
+ };
+}
+function summary(p,mini=false){
+ if(!p.variants||p.variants[0].sg===0)return '<h2>'+esc(p.title)+'</h2><div class="room">'+(mini?'':icon('room',18))+esc(p.location)+'</div>';
+ return '<div class="duoSummary">'+p.variants.map(x=>'<div>'+sgTag(x,true)+'<div><h2>'+esc(x.title)+'</h2><div class="room">'+esc(x.location)+'</div></div></div>').join('')+'</div>';
+}
+function duoLesson(item,active,done){
+ return '<article class="lesson paired '+(active?'live':done?'done':'')+'"><div class="times">'+MP.hh(db.times[item.i])+'<span>'+MP.hh(db.times[item.i]+90)+'</span><span class="slotNum">'+(item.i+1)+' пара</span></div><i></i><div>'+
+ item.variants.map((x,j)=>'<div class="variant"><div class="between">'+sgTag(x)+(active&&!j?'<span class="badgestatus">Сейчас</span>':'')+'</div><b>'+esc(x.title)+'</b><div class="meta"><span>'+icon('room',15)+esc(x.location)+'</span></div>'+(x.teacher?'<div class="teacher">'+esc(x.teacher)+'</div>':'')+'</div>').join('')+'</div></article>';
+}
 const cap=s=>s[0].toUpperCase()+s.slice(1);
 const month=d=>cap(d.toLocaleDateString('ru-RU',{month:'long'}))+' '+d.getFullYear();
 const dayLabel=d=>d.toLocaleDateString('ru-RU',{day:'numeric',month:'long'});
@@ -381,15 +537,17 @@ function nextDay(g,from){
 }
 function rel(p){return p.n===1?'Завтра':p.n?dt(p.date):''}
 function hero(g,now){
- const p=MP.now(g,now,db);const long=p.title.split(/\s+/).some(t=>t.length>14);
- return '<article class="hero'+(long?' long':'')+'">'+illustration+'<div class="state"><span class="marker">'+p.state+'</span><span class="clock"></span></div><div class="text">'+(p.n?'<div class="dateNext">'+rel(p)+'</div>':'')+'<h2>'+esc(p.title)+'</h2><div class="room">'+icon('room',18)+esc(p.location)+'</div></div><div class="bottom">'+(p.live?'<div class="track"><span data-from="'+(+p.start)+'"></span></div>':'')+'<div class="between"><span>'+(p.i+1)+' пара · '+when(p.i)+'</span><span>'+(p.live?'Осталось':'Через')+' <b class="timer" data-until="'+(+p.target)+'"></b></span></div></div></article>';
+ const p=MP.now(g,now,db);const split=p.variants&&p.variants[0].sg!==0;const long=p.title.split(/\s+/).some(t=>t.length>14);
+ return '<article class="hero'+(split?' dualHero':long?' long':'')+'">'+(split?'':illustration)+'<div class="state"><span class="marker">'+p.state+'</span><span class="clock"></span></div><div class="text">'+(p.n?'<div class="dateNext">'+rel(p)+'</div>':'')+summary(p)+'</div><div class="bottom">'+(p.live?'<div class="track"><span data-from="'+(+p.start)+'"></span></div>':'')+'<div class="between"><span>'+(p.i+1)+' пара · '+when(p.i)+'</span><span>'+(p.live?'Осталось':'Через')+' <b class="timer" data-until="'+(+p.target)+'"></b></span></div></div></article>';
 }
 function line(item,now){
  const active=now>=item.start&&now<item.end;
+ if(item.variants)return '<div class="line pairLine '+(active?'active':'')+'"><time>'+MP.hh(db.times[item.i])+'</time><div class="fill">'+item.variants.map(x=>'<div>'+sgTag(x,true)+'<b>'+esc(x.title)+'</b><small>'+esc(x.place||'—')+'</small></div>').join('')+'</div></div>';
  return '<div class="line '+(active?'active':'')+'"><time>'+MP.hh(db.times[item.i])+'</time><b>'+esc(item.title)+'</b><small>'+esc(item.place||'—')+'</small></div>';
 }
 function lesson(item,now){
  const active=now>=item.start&&now<item.end,done=now>=item.end;
+ if(item.variants)return duoLesson(item,active,done);
  return '<article class="lesson '+(active?'live':done?'done':'')+'"><div class="times">'+MP.hh(db.times[item.i])+'<span>'+MP.hh(db.times[item.i]+90)+'</span></div><i></i><div><div class="between"><b>'+esc(item.title)+'</b>'+(active?'<span class="badgestatus">Сейчас</span>':'')+'</div><div class="meta"><span>'+icon('room',15)+esc(item.location)+'</span><span>'+(item.i+1)+' пара</span></div>'+(item.teacher?'<div class="teacher">'+esc(item.teacher)+'</div>':'')+'</div></article>';
 }
 function home(g,now){
@@ -398,7 +556,7 @@ function home(g,now){
   const d=MP.plus(date,i-MP.dow(date)),current=i===MP.dow(date);
   return '<button data-act="day" data-value="'+(i-MP.dow(date))+'" class="'+(current?'active':MP.dayNum(d)===today?'today':'')+'" aria-pressed="'+current+'" aria-label="'+dt(d)+'"><span>'+name+'</span><b>'+d.getDate()+'</b></button>';
  }).join('');
- const heading='<div class="heading between"><h1 class="homeTitle">Расписание</h1>'+selector(g)+'</div>';
+ const heading='<div class="heading between"><h1 class="homeTitle">Расписание</h1><div class="switchWrap">'+selector(g)+subgroupSwitch(g)+'</div></div>';
  const datebar='<div class="between datebar"><div class="date"><h2>'+month(date)+'</h2><span class="tag">Неделя '+(MP.week(date,db.flip)+1)+'</span></div><div class="row">'+(!selected?button('Сегодня','today','link'):'')+ib('Предыдущая неделя','day','prev',-7)+ib('Следующая неделя','day','next',7)+'</div></div>';
  const details=list.length?list.map(i=>lesson(i,now)).join(''):'<div class="blank">'+icon('calendar',32)+'<h3>В этот день пар нет</h3>'+button('Ближайшие занятия · '+dayLabel(nextDay(g,date)),'day','link',MP.dayNum(nextDay(g,date))-MP.dayNum(date))+'</div>';
  const agenda='<section class="panel timetable agenda">'+datebar+'<div class="week">'+tabs+'</div><div class="schedule"><div class="between"><h2>'+dt(date)+'</h2><span class="small">'+(list.length?(list.length===1?'1 пара':list.length+(list.length<5?' пары':' пар')):'Выходной')+'</span></div>'+details+'</div></section>';
@@ -408,24 +566,57 @@ function home(g,now){
 function cardEntry(i,now){
  const g=get(db.cards[i]),p=MP.now(g,now,db),date=MP.rows(g,now,db).some(Boolean)?now:p.date;
  const group=db.cards[i]?selector(g,i):button(icon('group')+' Как в расписании '+icon('down',17),'group','btn',i);
- const view=i===0?hero(g,now):i===1?'<div class="mini"><b class="marker">'+p.state+' · '+short(g)+'</b><div><h2>'+esc(p.title)+'</h2>'+esc(p.location)+'</div><b>'+(p.n?rel(p)+'<br>':'')+(p.i+1)+' пара · '+when(p.i)+'</b></div>':'<div class="daily"><h3>'+dt(date)+'</h3>'+MP.list(g,date,db).map(i=>line(i,now)).join('')+'</div>';
+ const view=i===0?hero(g,now):i===1?'<div class="mini'+(p.variants?' wideMini':'')+'"><b class="marker">'+p.state+' · '+short(g)+'</b><div>'+summary(p,true)+'</div><b>'+(p.n?rel(p)+'<br>':'')+(p.i+1)+' пара · '+when(p.i)+'</b></div>':'<div class="daily"><h3>'+dt(date)+'</h3>'+MP.list(g,date,db).map(i=>line(i,now)).join('')+'</div>';
  return '<section class="panel '+(i===2?'dailyBlock':'')+'"><h2>'+['Сейчас','Компактная','День'][i]+'</h2>'+group+view+'</section>';
 }
 function cards(now){return '<div class="heading stack"><h1>Карточки</h1><p class="sub">Для каждой карточки можно выбрать свою группу. Они доступны внутри приложения.</p></div><div class="cards">'+[0,1,2].map(i=>cardEntry(i,now)).join('')+'</div>'}
-function showPicker(items,callback,title='Выбор группы',reset=false,intro=''){
- actPicker=callback;
- modal(title,intro+'<div class="searchbar"><input id="query" type="search" autocapitalize="off" placeholder="Группа или подгруппа" aria-label="Найти группу"></div><div id="results"></div>');
- const search=()=>{
-  const norm=s=>s.toLowerCase().replace(/[\s.‒–—-]+/g,'');
-  const q=norm($('#query').value);filtered=items.filter(g=>norm(g.name+' '+g.sub+' '+g.src).includes(q));
-  $('#results').innerHTML=(reset&&!q?button('Как в расписании','unpin','btn wide'):'')+(filtered.map((g,i)=>button('<b>'+esc(g.name)+(g.sub?'  ·  '+esc(g.sub):'')+'</b><small>'+esc(g.src)+'</small>','choose','pick '+(db.id===g.id?'chosen':''),i)).join('')||'<p>Совпадений нет. Попробуй номер группы.</p>');
- };$('#query').oninput=search;search();
+function showPicker(items,callback,title='Выбор группы',reset=false,intro='',chosen=db.id){
+ const families=MP.families(items);
+ const norm=s=>s.toLowerCase().replace(/[\s.‒–—-]+/g,'');
+ let query='',scroll=0;
+ function listPage(){
+  actPicker=callback;
+  modal(title,intro+'<div class="searchbar"><input id="query" type="search" autocapitalize="off" placeholder="Группа или подгруппа" aria-label="Найти группу"></div><div id="results"></div>');
+  const search=()=>{
+   query=$('#query').value;
+   const q=norm(query);
+   filtered=families.filter(f=>f.all.some(g=>norm(g.name+' '+g.sub+' '+g.src).includes(q)));
+   $('#results').innerHTML=(reset&&!q?button('Как в расписании','unpin','btn wide'):'')+(filtered.map((f,i)=>{
+    const on=f.all.some(g=>chosen===g.id||chosen===g.id+'.both');
+    const info=f.sources.size>1?f.sources.size+' ист. · '+Array.from(f.sources.values(),a=>a[0].src).join(' / '):f.all[0].src;
+    return button('<span class="fill"><b>'+esc(f.name)+'</b><small>'+esc(info)+'</small></span>'+(f.all.length>1?icon('next',18):on?icon('checked',18):''),'choose','pick family '+(on?'chosen':''),i)
+   }).join('')||'<p>Совпадений нет. Попробуй номер группы.</p>');
+  };
+  $('#query').value=query;$('#query').oninput=search;search();sheet.scrollTop=scroll;
+ }
+ function selectFamily(f){
+  if(f.all.length===1)return callback(f.all[0]);
+  scroll=sheet.scrollTop;
+  const options=[];
+  const option=(g,n)=>{
+   const label=n===null?esc(g.sub||'Вся группа'):sgName(n);
+   const detail=g.sub.split('  ')[1];
+   const pos=options.push(g)-1;
+   return button('<span class="subDot sg'+(n||0)+'"></span><span class="fill">'+label+'</span>'+(detail?'<small>'+esc(detail)+'</small>':'')+(g.id===chosen?icon('checked',18):''),'pickSub','subChoice '+(g.id===chosen?'chosen':''),pos);
+  };
+  const sets=Array.from(f.sources.values()).sort((a,b)=>Number(a[0]===MP.base)-Number(b[0]===MP.base));
+  const content=sets.map(set=>{
+   const g=set[0],parts=MP.pairFor(g,set);
+   const rows=parts?option(parts[0],1)+option(parts[1],2)+option(MP.together(parts),0):set.map(x=>option(x,MP.subNo(x)||null)).join('');
+   return '<section class="sourceGroup"><h3>'+esc(g.src)+'</h3>'+rows+'</section>';
+  }).join('');
+  acts.pickSub=i=>callback(options[+i]);
+  acts.backGroup=listPage;
+  modal(f.name,content+button('Назад к группам','backGroup','link'));
+ }
+ acts.choose=i=>selectFamily(filtered[+i]);
+ listPage();
 }
 function choose(card,options=groups()){
  showPicker(options,g=>{
   if(card!==''){const cards=db.cards.slice();cards[+card]=g?.id||'';if(!save({cards}))return;closeSheet();render();notify(g?'Группа закреплена':'Группа как в расписании')}
   else if(g&&save({id:g.id})){closeSheet();date=new Date();location.hash='day';render()}
- },card===''?'Выбор группы':'Группа карточки',card!=='');
+ },card===''?'Выбор группы':'Группа карточки',card!=='','',card===''?db.id:db.cards[+card]);
 }
 function srcBlock(name,gs,id){
  const n=new Set(gs.map(g=>g.name)).size;
@@ -438,7 +629,7 @@ function imports(){
  '</section><section class="panel"><h2>Резервная копия</h2><p>Сохрани группы и настройки в файл для переноса на другое устройство.</p><div class="actions">'+button('Сохранить','backup')+button('Восстановить','restore')+'</div></section></div><section class="panel"><h2>Мои расписания</h2><div>'+srcBlock('Моё расписание',[MP.base],'base')+srcBlock('Осень 2025/26',window.catalog,'sample')+db.packs.map(p=>srcBlock(p.label,p.groups,p.id)).join('')+'</div></section></div>';
 }
 function settings(){
- modal('Настройки','<h3>Чередование недель</h3><label>Сейчас<select id="cycle">'+[0,1].map(i=>'<option value="'+i+'" '+(MP.week(new Date(),db.flip)===i?'selected':'')+'>'+['Первая неделя','Вторая неделя'][i]+'</option>').join('')+'</select></label><p>В каждой паре строк Excel верхняя относится к первой неделе, нижняя — ко второй.</p><h3>Начало занятий</h3><div class="clockedit">'+db.times.map((t,i)=>'<label>'+ (i+1)+' пара<input class="slot" type="time" required value="'+MP.hh(t)+'"></label>').join('')+'</div><p>Занятие длится 90 минут. Для пятой и последующих пар указано примерное время. Часы работают по времени устройства.</p>'+button('Сохранить','apply','btn primary')+'<h3>Офлайн-доступ</h3><div class="hint" id="offline">'+checkpoint+'</div><p>В Safari открой меню «Поделиться», выбери «На экран Домой» и открой приложение с иконки. Дождись загрузки для работы без сети. Сохранённые данные могут отличаться в Safari и в установленном приложении.</p>'+button('Напоминания для календаря','ics','btn'));
+ modal('Настройки','<section class="localPacks"><h3>Мои расписания</h3><p>Группа, подгруппа и загруженные файлы сохраняются только в этом браузере.</p>'+(db.packs.length?db.packs.map(p=>'<div class="managedPack"><span class="fill"><b>'+esc(p.label)+'</b><small>Групп — '+MP.families(p.groups).length+'</small></span>'+button('Удалить','delete','deletePack',p.id)+'</div>').join(''):'<small>Добавленных расписаний пока нет.</small>')+'<a href="#import" class="link" data-act="openImport">Загрузить расписание</a></section><h3>Чередование недель</h3><label>Сейчас<select id="cycle">'+[0,1].map(i=>'<option value="'+i+'" '+(MP.week(new Date(),db.flip)===i?'selected':'')+'>'+['Первая неделя','Вторая неделя'][i]+'</option>').join('')+'</select></label><p>В каждой паре строк Excel верхняя относится к первой неделе, нижняя — ко второй.</p><h3>Начало занятий</h3><div class="clockedit">'+db.times.map((t,i)=>'<label>'+ (i+1)+' пара<input class="slot" type="time" required value="'+MP.hh(t)+'"></label>').join('')+'</div><p>Занятие длится 90 минут. Для пятой и последующих пар указано примерное время. Часы работают по времени устройства.</p>'+button('Сохранить','apply','btn primary')+'<h3>Офлайн-доступ</h3><div class="hint" id="offline">'+checkpoint+'</div><p>В Safari открой меню «Поделиться», выбери «На экран Домой» и открой приложение с иконки. Дождись загрузки для работы без сети. Сохранённые данные могут отличаться в Safari и в установленном приложении.</p>'+button('Напоминания для календаря','ics','btn'));
 }
 function apply(){
  const times=Array.from(document.querySelectorAll('.slot')).map(e=>{let [h,m]=e.value.split(':').map(Number);return h*60+m});
@@ -454,9 +645,9 @@ function ics(){
 function exportCalendar(){
  const now=new Date(),g=get(),stamp=d=>d.toISOString().replace(/[-:]|\.\d{3}/g,''),q=s=>s.replace(/([\\;,])/g,'\\$1').replace(/\n/g,'\\n');
  const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//MoiPary//Web3//RU','CALSCALE:GREGORIAN'];
- for(let d=0;d<14;d++)for(const p of MP.list(g,MP.plus(now,d),db)){
+ for(let d=0;d<14;d++)for(const slot of MP.list(g,MP.plus(now,d),db))for(const p of slot.variants||[slot]){
   if(p.end<=now)continue;
-  lines.push('BEGIN:VEVENT','UID:'+g.id+'-'+stamp(p.start)+'@moipary.local','DTSTAMP:'+stamp(now),'DTSTART:'+stamp(p.start),'DTEND:'+stamp(p.end),'SUMMARY:'+q(p.title+' · '+(p.i+1)+' пара'),'LOCATION:'+q(p.location),'DESCRIPTION:'+q(g.name+' '+g.sub+' '+p.teacher),'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+q(p.title),'TRIGGER:-PT10M','END:VALARM','END:VEVENT');
+  lines.push('BEGIN:VEVENT','UID:'+g.id+'-'+(p.sg??'')+'-'+stamp(p.start)+'@moipary.local','DTSTAMP:'+stamp(now),'DTSTART:'+stamp(p.start),'DTEND:'+stamp(p.end),'SUMMARY:'+q(p.title+' · '+(p.i+1)+' пара'+(p.sg!==null?' · '+sgName(p.sg):'')),'LOCATION:'+q(p.location),'DESCRIPTION:'+q(g.name+' '+(p.sg===null?g.sub:sgName(p.sg))+' '+p.teacher),'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+q(p.title+(p.sg?' · '+sgName(p.sg):'')),'TRIGGER:-PT10M','END:VALARM','END:VEVENT');
  }
  lines.push('END:VCALENDAR');
  const fold=s=>{let out='',len=0;for(let c of s){let size=new TextEncoder().encode(c).length;if(size+len>73){out+='\r\n ';len=1}out+=c;len+=size}return out};
@@ -474,11 +665,14 @@ async function excel(file){
 }
 function removePack(id){
  const pack=db.packs.find(p=>p.id===id);if(!pack)return;
- modal('Удалить импорт?','<p>'+esc(pack.label)+' будет удалён с устройства. Связанные карточки вернутся к группе приложения.</p>'+button('Удалить','confirmDelete','btn danger',id));
+ const fromSettings=!!$('#cycle');
+ acts.cancelDelete=()=>fromSettings?settings():closeSheet();
+ modal('Удалить расписание?','<p>«'+esc(pack.label)+'» и все группы из этого файла будут удалены только из этого браузера. Файл можно загрузить снова.</p><div class="actions">'+button('Отмена','cancelDelete')+button('Удалить','confirmDelete','btn danger',id)+'</div>');
 }
 function confirmDelete(id){
+ if(!db.packs.some(p=>p.id===id))return;
  const valid=x=>!x.startsWith(id+'.');
- if(save({packs:db.packs.filter(p=>p.id!==id),id:valid(db.id)?db.id:'base',cards:db.cards.map(c=>valid(c)?c:'')})){closeSheet();render()}
+ if(save({packs:db.packs.filter(p=>p.id!==id),id:valid(db.id)?db.id:'base',cards:db.cards.map(c=>valid(c)?c:'')})){closeSheet();render();notify('Расписание удалено с этого устройства')}
 }
 let restored;
 async function restore(file){
@@ -489,7 +683,7 @@ async function restore(file){
  restored=o;modal('Восстановить копию?','<p>Файлов в копии — '+o.packs.length+'. Импорты и настройки на этом устройстве будут заменены.</p>'+button('Восстановить','confirmRestore','btn primary'));
 }
 const acts={
- close:closeSheet,group:v=>choose(v),choose:v=>actPicker(filtered[+v]),unpin:()=>actPicker(null),
+ openImport:()=>closeSheet(),close:closeSheet,subgroup:changeSubgroup,group:v=>choose(v),unpin:()=>actPicker(null),
  day:v=>{date=MP.plus(date,+v);render()},today:()=>{date=new Date();render()},settings,apply,ics,getics:exportCalendar,
  excel:()=>$('#excel').click(),photo:()=>$('#photo').click(),restore:()=>$('#restore').click(),
  source:v=>choose('',v==='base'?[MP.base]:v==='sample'?window.catalog:db.packs.find(p=>p.id===v).groups),
@@ -635,18 +829,21 @@ acts.cancelOCR=()=>{stopOCR();editCrop()};
 acts.manual=()=>reviewPhoto(Array.from({length:photoState.col},()=>({name:'',text:''})));
 function reviewPhoto(results){
  const proof=photoState.a;
- modal('Проверь пары','<p>Исправь ошибки. Одна строка — одна пара. Укажи день, номер, предмет и кабинет. Чтобы дополнить прежний снимок, введи то же название группы.</p><canvas class="proof"></canvas>'+results.map((r,i)=>'<div class="pane review"><h3>Столбец '+(i+1)+'</h3><input aria-label="Группа '+(i+1)+'" maxlength="60" placeholder="Например, 3 ПИ-25" value="'+esc(r.name)+'"><textarea aria-label="Пары '+(i+1)+'" rows="5" spellcheck="false" placeholder="Пн 2 Физика 3-12">'+esc(r.text.trim())+'</textarea></div>').join('')+button('Сохранить расписание','photoSave','btn primary')+button('Выделить заново','cancelOCR','link'));
+ modal('Проверь пары','<p>Исправь ошибки. Одна строка — одна пара. Укажи день, номер, предмет и кабинет. Для двух подгрупп укажи одинаковое имя группы в двух столбцах. Слева будет 1-я, справа 2-я.</p><canvas class="proof"></canvas>'+results.map((r,i)=>'<div class="pane review"><h3>Столбец '+(i+1)+'</h3><input aria-label="Группа '+(i+1)+'" maxlength="60" placeholder="Например, 3 ПИ-25" value="'+esc(r.name)+'"><textarea aria-label="Пары '+(i+1)+'" rows="5" spellcheck="false" placeholder="Пн 2 Физика 3-12">'+esc(r.text.trim())+'</textarea></div>').join('')+button('Сохранить расписание','photoSave','btn primary')+button('Выделить заново','cancelOCR','link'));
  const c=$('.proof'),scale=Math.min(1,900/proof.width,900/proof.height);c.width=proof.width*scale;c.height=proof.height*scale;c.getContext('2d').drawImage(proof,0,0,c.width,c.height);
 }
 acts.photoSave=()=>{
  const id=uid();try{
   const gs=Array.from(sheet.querySelectorAll('.review')).map((el,i)=>MP.parsePhoto(el.querySelector('input').value,el.querySelector('textarea').value,photoState.cycle,id+'.'+i));
-  if(new Set(gs.map(g=>g.name.toLowerCase())).size!==gs.length)throw Error('Для одинаковых групп допиши номер подгруппы');
+  for(const f of MP.families(gs)){
+   if(f.all.length>2)throw Error('Одинаковое название можно указать для двух подгрупп.');
+   if(f.all.length===2)f.all.forEach((g,i)=>{g.name=f.name;g.sub=(i+1)+' подгр.';g.src='Снимок · '+f.name});
+  }
   const label=gs[0].src+(gs.length>1?' и ещё '+(gs.length-1):'');
   const pack={id,label,groups:gs,kind:'photo'};
   const create=()=>commit(pack,gs[0].id);
   if(gs.length===1){
-   const g=gs[0],old=db.packs.filter(p=>p.kind==='photo').flatMap(p=>p.groups).find(v=>v.name.toLowerCase()===g.name.toLowerCase());
+   const g=gs[0],old=db.packs.filter(p=>p.kind==='photo').flatMap(p=>p.groups).find(v=>!v.sub&&v.name.toLowerCase()===g.name.toLowerCase());
    if(old){
     modal('Дополнить группу?','<p>В группе «'+esc(g.name)+'» совпадающие пары будут заменены. Остальные сохранятся.</p>'+button('Дополнить','combine','btn primary')+button('Сохранить отдельно','separate'));
     acts.separate=create;acts.combine=()=>{
