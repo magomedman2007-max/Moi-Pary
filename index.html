@@ -265,6 +265,78 @@ dialog{border-radius:24px 24px 0 0;margin:auto auto 0;width:100%;max-height:92vh
 .startSchedule{display:grid;gap:18px;max-width:510px;margin:12px auto}
 .startSchedule .hero{padding-block:26px}
 .startSchedule .hero .illustration{max-height:86%}
+
+/* Персонализация расписания */
+.personal{display:grid;gap:2px;min-width:0}
+.personal details{background:var(--raised);border-radius:8px;min-width:0}
+.personal details:first-child{border-radius:18px 18px 8px 8px}
+.personal details:last-child{border-radius:8px 8px 18px 18px}
+.personal summary{display:flex;align-items:center;gap:12px;padding:17px 14px;cursor:pointer;font-weight:600;list-style:none;line-height:1.3}
+.personal summary::-webkit-details-marker{display:none}
+.personal summary svg:first-child{color:var(--mint)}
+.personal summary svg:last-child{color:var(--gray);transition:transform .2s}
+.personal details[open] summary svg:last-child{transform:rotate(180deg)}
+.personal summary:focus-visible{outline:2px solid var(--mint);border-radius:15px}
+.customBody,#decorControls{display:grid;grid-template-columns:minmax(0,1fr);gap:13px;min-width:0}
+.customBody{padding:0 14px 18px}
+.customBody small:empty,#decorControls:empty{display:none}
+#addPicture{background:var(--panel);color:var(--mint)}
+.photoStrip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;padding:4px}
+.photoStrip button{border-radius:13px;overflow:hidden;aspect-ratio:1;position:relative}
+.photoStrip img{height:100%;width:100%;object-fit:cover;position:absolute;inset:0}
+.photoStrip [aria-pressed=true]{outline:2px solid var(--mint);outline-offset:2px}
+.where{display:grid;grid-template-columns:1fr 1fr 1.2fr;border-radius:14px;background:var(--panel);padding:3px}
+.where button{min-height:42px;font-size:13px;line-height:1.15;font-weight:550;border-radius:12px;color:var(--gray)}
+.where [aria-pressed=true]{background:var(--hover);color:var(--mint)}
+#decorControls .photoSlider,.calAlarm{display:flex;align-items:center;gap:10px;justify-content:space-between}
+input[type=range][data-adjust]{width:54%;padding:0;min-height:30px;accent-color:var(--mint);background:transparent;border:0}
+#decorPreview,#decorPreview>div{border-radius:17px}
+#decorPreview>div{min-height:128px;padding:16px;display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:22px;letter-spacing:-.04em;color:var(--ink);background:linear-gradient(115deg,var(--tint),var(--tail))}
+#decorPreview[data-place=wall]{padding:25px 20px;background:linear-gradient(rgba(var(--glass),var(--wash)),rgba(var(--glass),var(--wash))),var(--shot) var(--focus) var(--focus)/cover}
+#decorPreview[data-place=wall]>div{min-height:78px;font-size:18px}
+#decorPreview[data-place=wall] span{width:46px;height:40px;background:var(--art) center/contain no-repeat}
+#decorPreview[data-place=badge] span,[data-decor=badge] #app .hero .illustration{aspect-ratio:1;background:var(--shot) var(--focus) var(--focus)/cover;border-radius:23%;box-shadow:0 0 0 3px #ffffff90,0 6px 16px #0002}
+#decorPreview[data-place=badge] span{width:34%;max-width:90px}
+[data-decor=badge] #app .hero .illustration{width:26%;right:5%;max-width:114px}
+[data-decor=badge] #app .hero:is(.long,.dualHero) .illustration{width:21%;max-width:96px}
+[data-decor=cover] #app .hero,#decorPreview[data-place=cover]>div{
+ --ink:#fff;--dim:#ffffff50;color:white;text-shadow:0 1px 5px #0009;
+ background:linear-gradient(100deg,#03071177,transparent 90%),linear-gradient(0deg,#03071150,transparent 55%,#03071155),linear-gradient(rgba(6,10,19,var(--veil)),rgba(6,10,19,var(--veil))),var(--shot) var(--focus) var(--focus)/cover;
+}
+[data-decor=cover] #app .hero .illustration{display:none}
+[data-decor=cover] #app .hero .text{padding-right:0}
+[data-decor=cover] #app .hero .text h2{max-width:92%}
+[data-decor=wall] body{isolation:isolate;min-height:100vh}
+[data-decor=wall] body::before{content:'';position:fixed;inset:0;z-index:-1;background:linear-gradient(rgba(var(--glass),var(--wash)),rgba(var(--glass),var(--wash))),var(--shot) var(--focus) var(--focus)/cover;pointer-events:none}
+[data-decor=wall] header{background:rgba(var(--glass),.86)!important}
+[data-decor=wall] .homeTitle{background:var(--panel);padding:12px 18px;border-radius:18px}
+[data-decor=wall] .panel{background:rgba(var(--glass),.91)}
+@media(max-width:760px){
+ [data-decor=wall] .panel.timetable{padding:14px 12px 8px;background:rgba(var(--glass),.91)}
+ [data-decor=wall] .datebar .ico{background:var(--raised)}
+ [data-decor=wall] .datebar{flex-wrap:wrap}
+}
+.calCard{display:grid;gap:6px;border-radius:16px;background:linear-gradient(110deg,var(--tint),var(--tail));padding:15px;color:var(--ink)}
+.calCard small{color:var(--ink);font-weight:550}
+#calNext{display:grid;gap:6px;line-height:1.24}
+#calNext b{font-size:20px;letter-spacing:-.025em}
+#calNext span{font-size:14px}
+.calFields{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:9px}
+.calFields label{min-width:0}
+.calFields input[type=date],.calFields select{background-color:var(--panel);padding-inline:8px;max-width:100%}
+.calFields select{padding-right:25px;background-position:right 6px center}
+.calAlarm{justify-content:flex-start;min-height:38px;cursor:pointer}
+.calAlarm input[type=checkbox]{width:20px;height:20px;min-height:20px;margin:0;padding:0;accent-color:var(--mint)}
+.calLink{justify-self:center}
+.calSteps{margin:0;padding-left:22px;font-size:15px}
+.calSteps li+li{margin-top:9px}
+.calSteps li::marker{font-weight:650;color:var(--mint)}
+#calStatus,#decorMsg{color:var(--mint)}
+@media(max-width:370px){.calFields{grid-template-columns:1fr}.where button{font-size:12px}}
+@media(min-width:761px){
+ [data-glass=on] nav{width:clamp(355px,47vw,424px)}
+ [data-glass=on] nav a{white-space:nowrap;gap:6px;padding-inline:4px;font-size:clamp(13px,1.55vw,15px)}
+}
 </style>
 <meta name="robots" content="noindex,nofollow">
 <script>
@@ -643,6 +715,7 @@ function modal(title,content){
 function closeSheet(){if(sheet.open)sheet.close();sheet.innerHTML='';actPicker=null}
 function gotoPage(){const hash=location.hash.slice(1);mode=['cards','import'].includes(hash)?hash:'day';closeSheet();date=new Date();render();window.scrollTo(0,0)}
 function render(){
+ paintDecor();
  applyAppearance();
  $('#nav').dataset.page=mode;
  $('#options').innerHTML=icon('gear',22);
@@ -769,7 +842,8 @@ function imports(){
  '</section><section class="panel"><h2>Резервная копия</h2><p>Сохрани группы и настройки в файл для переноса на другое устройство.</p><div class="actions">'+button('Сохранить','backup')+button('Восстановить','restore')+'</div></section></div><section class="panel"><h2>Мои расписания</h2><div>'+(db.packs.length?db.packs.map(p=>srcBlock(p.label,p.groups,p.id)).join(''):'<small>Добавленных расписаний пока нет.</small>')+'</div></section></div>';
 }
 function settings(){
- modal('Настройки',appearance()+'<section class="localPacks"><h3>Мои расписания</h3><p>Группа, подгруппа и загруженные файлы сохраняются только в этом браузере.</p>'+(db.packs.length?db.packs.map(p=>'<div class="managedPack"><span class="fill"><b>'+esc(p.label)+'</b><small>Групп — '+MP.families(p.groups).length+'</small></span>'+button('Удалить','delete','deletePack',p.id)+'</div>').join(''):'<small>Добавленных расписаний пока нет.</small>')+'<a href="#import" class="link" data-act="openImport">Загрузить расписание</a></section><h3>Чередование недель</h3><label>Сейчас<select id="cycle">'+[0,1].map(i=>'<option value="'+i+'" '+(MP.week(new Date(),db.flip)===i?'selected':'')+'>'+['Первая неделя','Вторая неделя'][i]+'</option>').join('')+'</select></label><p>В каждой паре строк Excel верхняя относится к первой неделе, нижняя — ко второй.</p><h3>Начало занятий</h3><div class="clockedit">'+db.times.map((t,i)=>'<label>'+ (i+1)+' пара<input class="slot" type="time" required value="'+MP.hh(t)+'"></label>').join('')+'</div><p>Занятие длится 90 минут. Для пятой и последующих пар указано примерное время. Часы работают по времени устройства.</p>'+button('Сохранить','apply','btn primary')+'<h3>Офлайн-доступ</h3><div class="hint" id="offline">'+checkpoint+'</div><p>В Safari открой меню «Поделиться», выбери «На экран Домой» и открой приложение с иконки. Дождись загрузки для работы без сети. Сохранённые данные могут отличаться в Safari и в установленном приложении.</p>'+ (get()?button('Напоминания для календаря','ics','btn'):''));
+ modal('Настройки',appearance()+customPanel()+'<section class="localPacks"><h3>Мои расписания</h3><p>Группа, подгруппа и загруженные файлы сохраняются только в этом браузере.</p>'+(db.packs.length?db.packs.map(p=>'<div class="managedPack"><span class="fill"><b>'+esc(p.label)+'</b><small>Групп — '+MP.families(p.groups).length+'</small></span>'+button('Удалить','delete','deletePack',p.id)+'</div>').join(''):'<small>Добавленных расписаний пока нет.</small>')+'<a href="#import" class="link" data-act="openImport">Загрузить расписание</a></section><h3>Чередование недель</h3><label>Сейчас<select id="cycle">'+[0,1].map(i=>'<option value="'+i+'" '+(MP.week(new Date(),db.flip)===i?'selected':'')+'>'+['Первая неделя','Вторая неделя'][i]+'</option>').join('')+'</select></label><p>В каждой паре строк Excel верхняя относится к первой неделе, нижняя — ко второй.</p><h3>Начало занятий</h3><div class="clockedit">'+db.times.map((t,i)=>'<label>'+ (i+1)+' пара<input class="slot" type="time" required value="'+MP.hh(t)+'"></label>').join('')+'</div><p>Занятие длится 90 минут. Для пятой и последующих пар указано примерное время. Часы работают по времени устройства.</p>'+button('Сохранить','apply','btn primary')+'<h3>Офлайн-доступ</h3><div class="hint" id="offline">'+checkpoint+'</div><p>В Safari открой меню «Поделиться», выбери «На экран Домой» и открой приложение с иконки. Дождись загрузки для работы без сети. Сохранённые данные могут отличаться в Safari и в установленном приложении.</p>');
+ connectPersonal();
 }
 function apply(){
  const times=Array.from(document.querySelectorAll('.slot')).map(e=>{let [h,m]=e.value.split(':').map(Number);return h*60+m});
@@ -779,19 +853,232 @@ function apply(){
 function download(name,contents,type){
  const url=URL.createObjectURL(new Blob([contents],{type})),a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),90000);
 }
-function ics(){
- const g=get();modal('Календарь','<p>Для '+short(g)+' можно выгрузить пары на ближайшие 14 дней с напоминанием за 10 минут. Изменения расписания не попадут в уже выгруженные события. Повторный импорт может создать дубликаты.</p>'+button('Скачать .ics','getics','btn primary'));
+// Фотографии хранятся отдельно от пар и резервных копий, только в этом браузере.
+const photoKey=KEY+':background';
+let decor={pictures:[],active:-1,place:'cover',focus:50,strength:50},decorUrls=[],decorBusy=false;
+function photoStore(value){
+ return new Promise((resolve,reject)=>{
+  const req=indexedDB.open('MoiParyPictures',1);
+  req.onupgradeneeded=()=>req.result.createObjectStore('pictures');
+  req.onerror=()=>reject(req.error);
+  req.onblocked=()=>reject(Error('blocked'));
+  req.onsuccess=()=>{
+   const base=req.result;
+   try{
+    const tx=base.transaction('pictures',value?'readwrite':'readonly'),store=tx.objectStore('pictures');
+    const op=value?store.put(value,photoKey):store.get(photoKey);
+    tx.oncomplete=()=>{base.close();resolve(op.result)};
+    tx.onabort=()=>{base.close();reject(tx.error)};
+   }catch(error){base.close();reject(error)}
+  };
+ });
 }
-function exportCalendar(){
- const now=new Date(),g=get(),stamp=d=>d.toISOString().replace(/[-:]|\.\d{3}/g,''),q=s=>s.replace(/([\\;,])/g,'\\$1').replace(/\n/g,'\\n');
- const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//MoiPary//Web3//RU','CALSCALE:GREGORIAN'];
- for(let d=0;d<14;d++)for(const slot of MP.list(g,MP.plus(now,d),db))for(const p of slot.variants||[slot]){
-  if(p.end<=now)continue;
-  lines.push('BEGIN:VEVENT','UID:'+g.id+'-'+(p.sg??'')+'-'+stamp(p.start)+'@moipary.local','DTSTAMP:'+stamp(now),'DTSTART:'+stamp(p.start),'DTEND:'+stamp(p.end),'SUMMARY:'+q(p.title+' · '+(p.i+1)+' пара'+(p.sg!==null?' · '+sgName(p.sg):'')),'LOCATION:'+q(p.location),'DESCRIPTION:'+q(g.name+' '+(p.sg===null?g.sub:sgName(p.sg))+' '+p.teacher),'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+q(p.title+(p.sg?' · '+sgName(p.sg):'')),'TRIGGER:-PT10M','END:VALARM','END:VEVENT');
+function displayPictures(next){
+ const previous=decorUrls;
+ decor=next;decorUrls=next.pictures.map(blob=>URL.createObjectURL(blob));
+ paintDecor();drawControls();
+ previous.forEach(url=>URL.revokeObjectURL(url));
+}
+const picturesReady=typeof indexedDB==='undefined'?Promise.resolve():photoStore().then(value=>{
+ if(value?.pictures?.length)displayPictures(value);
+}).catch(()=>{});
+function paintDecor(){
+ const url=decorUrls[decor.active],active=!!url&&mode==='day';
+ const root=document.documentElement;
+ root.dataset.decor=active?decor.place:'';
+ if(!url)return;
+ const look=element=>{
+  element.style.setProperty('--shot','url("'+url+'")');
+  element.style.setProperty('--focus',decor.focus+'%');
+  element.style.setProperty('--veil',String(.26+decor.strength*.005));
+  element.style.setProperty('--wash',String(.34+decor.strength*.0055));
+ };
+ if(active)look(root);
+ const prev=$('#decorPreview');
+ if(prev?.style){look(prev);prev.dataset.place=decor.place}
+}
+function customPanel(){
+ return '<section class="personal"><details id="pictures"><summary>'+icon('photo',23)+'<span class="fill">Фото в расписании</span>'+icon('down',18)+'</summary>'+
+ '<div class="customBody"><div id="decorControls"></div><input hidden id="myPhoto" type="file" accept="image/*" multiple>'+
+ '<button class="btn wide" data-act="addPicture" id="addPicture">'+icon('photo',18)+'Добавить фото</button>'+
+ '<small>До пяти фото на этом устройстве. В резервную копию они не входят.</small><small id="decorMsg" role="status"></small></div></details>'+
+ '<details id="iphone"><summary>'+icon('calendar',23)+'<span class="fill">Виджет на iPhone</span>'+icon('down',18)+'</summary><div class="customBody">'+widgetPanel()+'</div></details></section>';
+}
+function drawControls(){
+ const box=$('#decorControls');if(!box)return;
+ const has=decor.active>=0&&!!decorUrls[decor.active];
+ const plus=$('#addPicture');
+ plus.hidden=decorUrls.length>=5;
+ plus.disabled=decorBusy;
+ box.innerHTML=!decorUrls.length?'':'<div class="photoStrip">'+
+ decorUrls.map((url,i)=>'<button data-act="pickPicture" data-value="'+i+'" aria-pressed="'+(i===decor.active)+'" aria-label="Фото '+(i+1)+'"><img alt="" src="'+url+'"></button>').join('')+'</div>'+
+ (has?'<div id="decorPreview" aria-hidden="true"><div><b>Мои пары</b><span></span></div></div>'+
+ '<div class="where" role="group" aria-label="Где показать фото">'+[['cover','Карточка'],['badge','Рисунок'],['wall','Фон экрана']].map(([key,label])=>'<button aria-pressed="'+(decor.place===key)+'" data-act="placePicture" data-value="'+key+'">'+label+'</button>').join('')+'</div>'+
+ '<label class="photoSlider">Положение<input type="range" min="0" max="100" value="'+decor.focus+'" data-adjust="focus"></label>'+
+ (decor.place==='badge'?'':'<label class="photoSlider">'+(decor.place==='wall'?'Плотность фона':'Затемнение')+'<input type="range" min="0" max="100" value="'+decor.strength+'" data-adjust="strength"></label>')+
+ '<div class="between"><button class="link" data-act="resetPicture">Вернуть тему</button><button class="deletePack" data-act="removePicture">Удалить фото</button></div>':'<small>Выбери фото, чтобы показать его в расписании.</small>');
+ paintDecor();
+}
+async function setDecor(next,adjustment=false){
+ decorBusy=true;
+ try{
+  await photoStore(next);
+  decorBusy=false;
+  if(adjustment){decor=next;paintDecor()}else displayPictures(next);
+  const msg=$('#decorMsg');if(msg)msg.textContent='';
+ }catch{
+  decorBusy=false;drawControls();
+  const msg=$('#decorMsg');if(msg)msg.textContent='Не удалось сохранить фото. Проверь свободное место и разрешение на хранение данных сайта.';
+ }
+}
+async function resizedPicture(file){
+ if(file.size>25000000||/svg/i.test(file.type))throw Error('Выбери фото до 25 МБ в формате JPG, PNG или WebP.');
+ const img=new Image(),url=URL.createObjectURL(file);
+ try{
+  img.src=url;await img.decode();
+  const w=img.naturalWidth,h=img.naturalHeight,k=Math.min(1,1600/Math.max(w,h));
+  if(!w||!h)throw Error();
+  const canvas=document.createElement('canvas');
+  canvas.width=Math.max(1,Math.round(w*k));canvas.height=Math.max(1,Math.round(h*k));
+  const ctx=canvas.getContext('2d');ctx.fillStyle='#192128';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(img,0,0,canvas.width,canvas.height);
+  const blob=await new Promise(ok=>canvas.toBlob(ok,'image/jpeg',.84));
+  canvas.width=canvas.height=1;
+  if(!blob)throw Error();
+  return blob;
+ }catch{throw Error('Не удалось открыть фото. Попробуй JPG или PNG.')}
+ finally{URL.revokeObjectURL(url)}
+}
+async function importPictures(input){
+ const files=Array.from(input.files);input.value='';
+ await picturesReady;
+ if(!files.length||decorBusy)return;
+ const msg=$('#decorMsg');
+ if(files.length+decor.pictures.length>5){msg.textContent='Можно хранить до пяти фото. Выбери меньше файлов.';return}
+ decorBusy=true;msg.textContent='Подготовка фото…';drawControls();
+ try{
+  const pictures=decor.pictures.slice();
+  for(const file of files)pictures.push(await resizedPicture(file));
+  await setDecor({...decor,pictures,active:decor.pictures.length,focus:50});
+ }catch(e){decorBusy=false;msg.textContent=e.message;drawControls()}
+}
+function changePicture(change){
+ if(!decorBusy)setDecor({...decor,...change});
+}
+function removePicture(){
+ if(decorBusy||decor.active<0)return;
+ const pictures=decor.pictures.filter((_,i)=>i!==decor.active);
+ changePicture({pictures,active:Math.min(decor.active,pictures.length-1)});
+}
+function adjustPicture(e){
+ const key=e.target.dataset.adjust;
+ if(!['focus','strength'].includes(key)||decorBusy)return;
+ const temp=decor;decor={...decor,[key]:Number(e.target.value)};
+ paintDecor();const next=decor;decor=temp;
+ if(e.type==='change')setDecor(next,true);
+}
+function connectPersonal(){
+ const input=$('#myPhoto');
+ if(!input?.addEventListener)return;
+ input.addEventListener('change',()=>importPictures(input));
+ const box=$('#decorControls');
+ box.addEventListener('input',adjustPicture);
+ box.addEventListener('change',adjustPicture);
+ drawControls();
+ for(const id of ['pictures','iphone']){
+  const panel=$('#'+id);
+  panel.addEventListener('toggle',()=>{
+   if(!panel.open)return;
+   $('#'+(id==='pictures'?'iphone':'pictures')).open=false;
+   sheet.scrollTop=Math.max(0,panel.offsetTop-78);
+  });
+ }
+ if(get()){
+  $('#calDays').addEventListener('change',updateCalendar);
+  $('#calStart').addEventListener('change',updateCalendar);
+  $('#calAlarm').addEventListener('change',updateCalendar);
+  updateCalendar();
+ }
+}
+function isoDay(d){return [d.getFullYear(),MP.two(d.getMonth()+1),MP.two(d.getDate())].join('-')}
+function calendarPlan(g,from,days,now=new Date()){
+ const events=[];
+ for(let d=0;d<days;d++){
+  const day=MP.plus(from,d);
+  for(const slot of MP.list(g,day,db)){
+   if(slot.end<=now)continue;
+   events.push(...(slot.variants||[slot]));
+  }
+ }
+ return events;
+}
+function eventTitle(p){
+ return (p.sg?sgName(p.sg)+' · ':'')+p.title;
+}
+function makeCalendar(g,events,alarm,now=new Date()){
+ const stamp=d=>d.toISOString().replace(/[-:]|\.\d{3}/g,'');
+ const quote=s=>String(s).replace(/([\\;,])/g,'\\$1').replace(/\r\n|\r|\n/g,'\\n');
+ const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//MoiPary//Web//RU','CALSCALE:GREGORIAN','X-WR-CALNAME:'+quote('Мои пары · '+g.name)];
+ for(const p of events){
+  const sg=p.sg===null?g.sub:sgName(p.sg);
+  lines.push('BEGIN:VEVENT','UID:'+g.id+'-'+(p.sg??'')+'-'+stamp(p.start)+'@moipary.local','DTSTAMP:'+stamp(now),'DTSTART:'+stamp(p.start),'DTEND:'+stamp(p.end),
+   'SUMMARY:'+quote(eventTitle(p)),'LOCATION:'+quote(p.location),
+   'DESCRIPTION:'+quote([g.name,sg,(p.i+1)+' пара',p.teacher].filter(Boolean).join(' · ')));
+  if(alarm)lines.push('BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+quote(eventTitle(p)),'TRIGGER:-PT10M','END:VALARM');
+  lines.push('END:VEVENT');
  }
  lines.push('END:VCALENDAR');
- const fold=s=>{let out='',len=0;for(let c of s){let size=new TextEncoder().encode(c).length;if(size+len>73){out+='\r\n ';len=1}out+=c;len+=size}return out};
- download('MoiPary.ics',lines.map(fold).join('\r\n')+'\r\n','text/calendar;charset=utf-8');closeSheet();
+ const bytes=new TextEncoder();
+ const fold=s=>{let out='',len=0;for(const c of s){const size=bytes.encode(c).length;if(size+len>75){out+='\r\n ';len=1}out+=c;len+=size}return out};
+ return lines.map(fold).join('\r\n')+'\r\n';
+}
+function widgetPanel(){
+ const g=get(),today=isoDay(new Date());
+ if(!g)return '<p>Сначала добавь расписание и выбери группу. Тогда можно будет перенести пары в календарь.</p><a class="btn primary" href="#import" data-act="openImport">Открыть импорт</a>';
+ return '<p>На экране «Домой» пары покажет стандартный виджет «Календарь».</p>'+
+ '<div class="calCard"><small>'+short(g)+'</small><div id="calNext"></div></div>'+
+ '<div class="calFields"><label>С какой даты<input id="calStart" type="date" min="'+today+'" value="'+today+'"></label><label>На сколько<select id="calDays"><option value="14">2 недели</option><option value="28" selected>4 недели</option><option value="56">8 недель</option><option value="112">16 недель</option></select></label></div>'+
+ '<label class="calAlarm"><input id="calAlarm" type="checkbox" checked>Напоминать за 10 минут</label>'+
+ '<small id="calCount" aria-live="polite"></small>'+
+ '<button id="calShare" class="btn primary wide" data-act="shareCalendar" hidden>Поделиться файлом .ics</button>'+
+ '<button id="calDownload" class="btn primary wide" data-act="getics">Скачать календарь .ics</button>'+
+ '<small id="calStatus" role="status"></small>'+
+ '<ol class="calSteps"><li>Открой файл .ics на iPhone. Если нет кнопки добавления, отправь файл себе и открой вложение в приложении «Почта» Apple.</li>'+
+ '<li>Добавь все события в отдельный календарь «Мои пары». Проверь, что в «Календаре» видна ближайшая пара.</li>'+
+ '<li>Зажми фон экрана «Домой» → «Изменить» → «Добавить виджет» → «Календарь». Выбери вариант со списком событий и нажми «Добавить виджет».</li></ol>'+
+ '<small>Это разовый импорт. Каникулы и отмены пар не учитываются. При смене расписания замени прежние события. Для продления выбери дату после последней выгрузки, чтобы избежать дублей.</small>';
+}
+function readPlan(){
+ const start=$('#calStart').value,from=new Date(start+'T12:00:00'),days=Number($('#calDays').value),g=get();
+ if(!g||!start||!Number.isFinite(+from)||isoDay(from)!==start||start<isoDay(new Date())||![14,28,56,112].includes(days))return null;
+ return {g,from,days,events:calendarPlan(g,from,days),alarm:$('#calAlarm').checked};
+}
+function shareable(file){
+ try{return !!(navigator.share&&navigator.canShare?.({files:[file]}))}catch{return false}
+}
+function updateCalendar(){
+ const plan=readPlan(),next=plan?.events[0],share=$('#calShare'),downloadBtn=$('#calDownload');
+ const canShare=typeof File!=='undefined'&&shareable(new File(['BEGIN:VCALENDAR'],'MoiPary.ics',{type:'text/calendar'}));
+ share.hidden=!canShare;share.disabled=downloadBtn.disabled=!next;
+ downloadBtn.className=canShare?'link calLink':'btn primary wide';
+ $('#calNext').innerHTML=next?'<b>'+esc(eventTitle(next))+'</b><span>'+esc(dayLabel(next.start))+' · '+when(next.i)+' · '+esc(next.location)+'</span>':'<b>'+(plan?'За этот период пар нет':'Выбери дату не раньше сегодняшней')+'</b>';
+ $('#calCount').textContent=next?'Событий — '+plan.events.length+' · по '+dayLabel(MP.plus(plan.from,plan.days-1))+' включительно. Время устройства.':'';
+ $('#calStatus').textContent='';
+}
+async function exportCalendar(share=false){
+ const plan=readPlan();if(!plan?.events.length){updateCalendar();return}
+ const contents=makeCalendar(plan.g,plan.events,plan.alarm),name='MoiPary-'+isoDay(plan.from)+'.ics';
+ const status=$('#calStatus');
+ if(share===true){
+  try{
+   const file=new File([contents],name,{type:'text/calendar'});
+   if(!shareable(file))throw Error();
+   await navigator.share({files:[file]});
+   status.textContent='Проверь, что события добавлены в «Календарь».';
+  }catch(e){status.textContent=e.name==='AbortError'?'':'Не удалось поделиться. Скачай файл и открой его через «Почту».'}
+ }else{
+  download(name,contents,'text/calendar;charset=utf-8');
+  status.textContent='Открой файл и добавь события. Дальше следуй шагам ниже.';
+ }
 }
 function uid(){return 'u'+Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
 function commit(pack,id){
@@ -826,7 +1113,9 @@ const acts={
  theme:key=>{if(themes.some(t=>t[0]===key))changeAppearance({theme:key})},
  glass:()=>changeAppearance({glass:db.glass===false}),
  openImport:()=>closeSheet(),close:closeSheet,subgroup:changeSubgroup,group:v=>choose(v),unpin:()=>actPicker(null),
- day:v=>{date=MP.plus(date,+v);render()},today:()=>{date=new Date();render()},settings,apply,ics,getics:exportCalendar,
+ day:v=>{date=MP.plus(date,+v);render()},today:()=>{date=new Date();render()},settings,apply,getics:()=>exportCalendar(),shareCalendar:()=>exportCalendar(true),
+ addPicture:()=>$('#myPhoto').click(),pickPicture:i=>changePicture({active:+i}),
+ resetPicture:()=>changePicture({active:-1}),removePicture,placePicture:place=>changePicture({place}),
  excel:()=>$('#excel').click(),photo:()=>$('#photo').click(),restore:()=>$('#restore').click(),
  source:v=>choose('',db.packs.find(p=>p.id===v).groups),
  delete:removePack,confirmDelete,backup:()=>download('MoiPary-backup.json',JSON.stringify({version:3,settings:db}),'application/json'),

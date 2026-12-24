@@ -1,5 +1,5 @@
 const PREFIX='moipary-'+new URL(self.registration.scope).pathname+'-';
-const VERSION=PREFIX+'gh-8e5629ac553c69';
+const VERSION=PREFIX+'gh-9138dfa89e2060';
 const entry = new URL('index.html', self.registration.scope).href;
 self.addEventListener('install', event => event.waitUntil((async () => {
   const page = await fetch(entry, {cache:'reload', credentials:'same-origin'});
